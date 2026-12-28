@@ -3,6 +3,7 @@ import { FadeIn } from '../components/FadeIn';
 import { ExternalLink } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LazyVideo } from '../components/LazyVideo';
+import { WinePortfolio } from '../components/WinePortfolio';
 
 const DESKTOP_FILM_URL = 'https://muncxkojigqqaakscbjs.supabase.co/storage/v1/object/public/Src/assets/QDP-FILM/WINE_CM_16_9_FULL.mp4';
 const MOBILE_FILM_URL = 'https://muncxkojigqqaakscbjs.supabase.co/storage/v1/object/public/Src/assets/QDP-FILM/WINE_9_16_Full.mp4';
@@ -610,6 +611,8 @@ export const Wine = () => {
             <p className="text-sm text-black/60">{wt.whatYouGet.bottom}</p>
           </div>
         </section>
+
+        <WinePortfolio />
 
         {/* CONTACT */}
         <section className="py-24 md:py-32 px-6 md:px-12 bg-black text-white">
