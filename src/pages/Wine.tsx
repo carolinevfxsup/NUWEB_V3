@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Header } from '../components/Header';
 import { FadeIn } from '../components/FadeIn';
 import { ExternalLink } from 'lucide-react';
@@ -12,56 +13,57 @@ const VIDEO_POSTER = 'https://muncxkojigqqaakscbjs.supabase.co/storage/v1/object
 const wineTranslations = {
   en: {
     hero: {
-      tag: "NUstudios for Wine",
-      title: "You can't prompt three hundred years of heritage",
-      desc: "AI doesn't know your terroir. We do — and we turn it into imagery worth talking about, for wineries across Portugal and beyond."
+      tag: "NU Studios for wine",
+      title: "Great wines deserve great stories",
+      desc: "Films and campaign imagery for wineries that don’t want to look like everyone else. In the US, the UK, Australia and beyond."
     },
     problem: {
-      tag: "01 / The Problem",
+      tag: "01 / The problem",
       title: "Most wine content tastes the same",
-      desc: "Rolling hills. A hand on a barrel. A sunset toast. Wineries across the Douro, Alentejo, and Vinho Verde are reaching for the same three shots. Most of them already have a better story — in an archive, in a family's memory, in a cellar — it just never makes it into the content."
+      desc: "Rolling hills. A hand on a barrel. A sunset toast. From Napa to Sussex to the Barossa, wineries keep reaching for the same three shots. You already have something better: a stubborn founder, a strange patch of soil, a label with a story behind it. It just hasn’t made it on screen yet."
     },
     who: {
-      tag: "02 / Who This Is",
-      title: "AI is part of the process. Not the whole of it",
-      desc: "We combine real creative and technical craft with AI to create beautiful, campaign-ready imagery — fast, and with precision. Every output is guided, shaped, and signed off by expert hands before it ever reaches you.",
+      tag: "02 / Who this is",
+      title: "Film craft, pointed at your bottle",
+      desc: "We come from visual effects, art direction and the stage. We use all of it to build worlds around wine that you couldn’t get by pointing a camera at a vineyard.",
       grid1: {
-        title: "Context Over Guesswork",
-        desc: "We build on your specific brand, your specific heritage. Nothing we make will ever look like your competitors' content."
+        title: "It starts with you.",
+        desc: "We build from your land, your people and your label. Nothing we make would work for the winery next door."
       },
       grid2: {
-        title: "Taste Is Never Automated",
-        desc: "Every image, video, and post is art-directed and approved by our founders. We never let the machines run unsupervised."
+        title: "Founders on every frame.",
+        desc: "Caroline and Claudio art-direct and approve every image, film and post. You talk to the people making the work."
       }
     },
     team: {
-      tag: "03 / The Team",
+      tag: "03 / The team",
       title: "Two decades of craft. One creative vision",
       caroline: {
-        role: "Caroline Pires — Technical Director",
-        desc: "Nearly two decades of visual-effects experience across global ad campaigns and Oscar-winning films, including Martin Scorsese's Hugo 3D. Caroline keeps the technology flawless, so the craft never shows the seams."
+        role: "Caroline Pires, Technical Director.",
+        desc: "Nearly two decades in visual effects, across global ad campaigns and Oscar-winning films, including Martin Scorsese’s Hugo. Caroline makes the difficult shots look easy."
       },
       claudio: {
-        role: "Claudio Marcos — Creative Director",
-        desc: "An art director who has built work for major cultural institutions, touring stage shows, and e-commerce brands from the ground up. Claudio makes sure every piece of creative still tells your story."
+        role: "Claudio Marcos, Creative Director.",
+        desc: "An art director who has built work for major cultural institutions, touring stage shows and e-commerce brands from the ground up. Claudio makes sure every piece still tells your story."
       }
     },
     caseStudyConcept: {
-      tag: "04 / Case Study — Quinta do Pinto",
-      title: "A heritage winery, made contemporary",
-      desc: "Before a single frame was built, we spent time with Quinta do Pinto itself — then found our way in through a tradition already carried through five centuries of Portuguese houses: azulejo.",
+      tag: "04 / Case study: Quinta do Pinto",
+      title: "A Portuguese estate, told in tile",
+      desc: "Before we built a single frame, we spent time with Quinta do Pinto, a historic wine estate in Portugal. Our way in was azulejo, the painted tiles that have covered Portuguese houses for five centuries.",
       discover: {
-        title: "Discover",
-        desc: "Quinta do Pinto is a historic estate rooted in centuries of Portuguese winemaking — the kind of heritage most brands can only claim."
+        title: "Discover.",
+        desc: "We looked for the one thing that belonged to this place. Here, it was tile."
       },
       concept: {
-        title: "Concept",
-        desc: "Portuguese tradition grows into a contemporary world of wine — the same heritage, told through elegant, modern storytelling."
+        title: "Concept.",
+        desc: "A vineyard made entirely of blue-and-white ceramic, growing from a single drop of ink."
       },
       built: {
         title: "Built, piece by piece",
-        desc: "Every tile, vine, and grape was designed and built in 3D using AI generative tools, then animated into a living world. From a single drop of blue ink comes three hundred years of history — reconstructed frame by frame."
+        desc: "Every tile, vine and grape was designed in 3D, then animated into a living world. One minute long. No stock footage, no stock music."
       },
+      closing: "Your story won’t look like this one. That’s the point.",
       captions: {
         sketch: "Concept sketch",
         final3d: "Final 3D piece",
@@ -70,9 +72,9 @@ const wineTranslations = {
       }
     },
     caseStudyDeliver: {
-      tag: "05 / Case Study — Deliver",
+      tag: "05 / Case study: Deliver",
       title: "One bottle, every format",
-      desc: "Every campaign starts from a single e-commerce product shot — from there, we build full creative worlds around it: consistent brand, without repeating a single frame.",
+      desc: "It starts with a single product shot. From there we build whole worlds around the bottle, for your site, your social channels, your trade materials and your tasting room, without repeating a frame.",
       captions: {
         ecommbase: "E-commerce base",
         world1: "World 01",
@@ -81,80 +83,80 @@ const wineTranslations = {
       },
       worldLived: {
         title: "The world, lived in",
-        desc: "Beyond the bottle, the same aesthetic extends to lifestyle photography — the people, the places, and the moments a heritage wine sells through as much as the label itself."
+        desc: "The same look carries into lifestyle photography: the people, the places and the moments that sell a wine as much as the label does."
       }
     },
     whyPortugal: {
-      tag: "Why Portugal, Why Now",
-      title: "Portugal has the story. Most isn't on camera",
+      tag: "Why now",
+      title: "The wine moved on. The pictures didn’t",
       regions: [
         {
-          tag: "Douro",
-          title: "The Original Demarcated Region",
-          desc: "Terraced slopes worked by hand for centuries — visually unlike anywhere else, and rarely shown as more than a postcard."
+          tag: "United States: Napa, Sonoma, Paso Robles, Willamette",
+          title: "Look like yourself.",
+          desc: "So many wineries, one golden-hour vineyard shot between them. The ones people remember will be the ones that look like nobody else."
         },
         {
-          tag: "Alentejo",
-          title: "Cork, Heat, and Scale",
-          desc: "Portugal's largest wine region, growing fast in export volume, with a landscape and pace of life barely used in its own marketing."
+          tag: "United Kingdom: Sussex, Kent, Hampshire",
+          title: "The pop, not the picnic.",
+          desc: "English sparkling is made for celebrating. Show the moment the cork goes, not another glass on a picnic rug."
         },
         {
-          tag: "Vinho Verde",
-          title: "Young, Coastal, Underestimated",
-          desc: "A wine and a region both fighting a dated reputation abroad — a rebrand opportunity as much as a content one."
+          tag: "Australia: Barossa, Yarra Valley, Margaret River",
+          title: "Same nerve as the wine.",
+          desc: "Winemakers who do things their own way, in landscapes you won’t find anywhere else. The content should be just as sure of itself."
         }
       ],
-      bottom: "Content in Portuguese and English, from one team and one voice — for the home market and export both."
+      bottom: "Studios in London, Lisbon and Melbourne. One team, wherever your vines are."
     },
     howWeWork: {
-      tag: "How We Work",
+      tag: "How we work",
       title: "Four steps, no surprises",
       steps: [
         {
-          label: "01 Discover",
-          desc: "A call, plus a look at the vineyard, the archive, and existing materials — what's usable, and what's missing."
+          label: "01 Discover.",
+          desc: "A call, plus a look at your vineyard, your story and what you already have. We work out what’s usable and what’s missing."
         },
         {
-          label: "02 Concept",
-          desc: "A look, a script, a reference reel. You see the story before a single frame is built."
+          label: "02 Concept.",
+          desc: "A look, a script, a reference reel. You see the story before we build a single frame."
         },
         {
-          label: "03 Craft",
-          desc: "Animated film, live production, or campaign imagery — directed as one vision by one team, not stitched together from separate vendors."
+          label: "03 Craft.",
+          desc: "Animated film, live production or campaign imagery, directed by one team from start to finish."
         },
         {
-          label: "04 Deliver",
-          desc: "Cut for the channels you actually use — site, social, trade, tasting room — in the languages your markets speak."
+          label: "04 Deliver.",
+          desc: "Cut for the channels you actually use: site, social, trade, tasting room."
         }
       ]
     },
     whatYouGet: {
-      tag: "What You Get",
+      tag: "What you get",
       title: "Three ways to start",
       options: [
         {
           tag: "Project",
-          title: "One Hero Film",
-          desc: "A single flagship piece built around your story — for a launch, a harvest, or an anniversary vintage."
+          title: "One hero film.",
+          desc: "A single flagship piece built around your story, for a launch, a harvest or an anniversary vintage."
         },
         {
           tag: "Retainer",
-          title: "A Content System",
-          desc: "An ongoing rhythm of film, animation, and campaign imagery for social, DTC, and trade — produced on a regular schedule, not a one-off."
+          title: "A content system.",
+          desc: "A steady rhythm of film, animation and campaign imagery for social, direct sales and trade, on a regular schedule."
         },
         {
           tag: "Campaign",
-          title: "A Full Campaign",
-          desc: "Hero film, campaign imagery, and narrative direction together — building not just a launch, but a recognizable visual world."
+          title: "A full campaign.",
+          desc: "Hero film, campaign imagery and narrative direction together. Not just a launch, a whole visual world."
         }
       ],
-      bottom: "Every project's different, so is the cost. Scopes and timelines are shaped around your winery — happy to talk specifics."
+      bottom: "Every project is different, and so is the cost. Tell us what you have in mind and we’ll talk specifics."
     },
     contact: {
-      tag: "Let's Talk",
-      title: "Want to work with us",
-      desc: "Reach out, and we'll work with you on something great.",
-      cta: "Click here to email us"
+      tag: "Contact",
+      title: "Got a wine with a story",
+      desc: "Tell us about it. We’ll tell you what we’d do with it.",
+      cta: "Email us"
     }
   },
   pt: {
@@ -309,6 +311,36 @@ const wineTranslations = {
 export const Wine = () => {
   const { language } = useLanguage();
   const wt = wineTranslations[language] || wineTranslations.en;
+
+  useEffect(() => {
+    if (language !== 'en') return;
+
+    const prevTitle = document.title;
+    document.title = 'Wine films and campaign imagery | NU Studios';
+
+    let metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const createdMeta = !metaDesc;
+    const prevContent = metaDesc?.getAttribute('content') ?? null;
+
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta');
+      metaDesc.setAttribute('name', 'description');
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute(
+      'content',
+      'Films, animation and campaign imagery for wineries in the US, UK, Australia and beyond. Studios in London, Lisbon and Melbourne.'
+    );
+
+    return () => {
+      document.title = prevTitle;
+      if (createdMeta && metaDesc) {
+        metaDesc.remove();
+      } else if (metaDesc && prevContent !== null) {
+        metaDesc.setAttribute('content', prevContent);
+      }
+    };
+  }, [language]);
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -490,6 +522,10 @@ export const Wine = () => {
                 playsInline
               />
             </div>
+
+            {'closing' in wt.caseStudyConcept && wt.caseStudyConcept.closing && (
+              <p className="text-sm text-black/70 mt-8">{wt.caseStudyConcept.closing}</p>
+            )}
           </div>
         </section>
 
